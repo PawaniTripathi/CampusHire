@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Environment variables (keep secrets out of git)
+.env
+
+# Build output
+dist/
+build/
+
+# Uploaded files
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Vite cache
+.vite/
