@@ -20,7 +20,7 @@ const JobCard = ({ job, onToggleSave, isSaved, showSaveButton = true }) => {
     if (user?.role === "student" && token) {
       const fetchScore = async () => {
         try {
-          const score = await getMatchScore(token, user.skills || [], job.skills || []);
+          const score = await getMatchScore(token, user.skills || [], job.requirements || []);
           setMatchScore(score);
         } catch (err) {
           console.error("Failed to fetch match score:", err);
@@ -28,7 +28,7 @@ const JobCard = ({ job, onToggleSave, isSaved, showSaveButton = true }) => {
       };
       fetchScore();
     }
-  }, [user, token, job.skills]);
+  }, [user, token, job.requirements]);
 
   const typeStyle = TYPE_STYLES[job.type] || {
     borderColor: "#94a3b8",
@@ -105,9 +105,9 @@ const JobCard = ({ job, onToggleSave, isSaved, showSaveButton = true }) => {
         </div>
 
         {/* Skills tags */}
-        {job.skills && job.skills.length > 0 && (
+        {job.requirements && job.requirements.length > 0 && (
           <div className="flex flex-wrap gap-1.5 mt-3.5">
-            {job.skills.slice(0, 4).map((skill, index) => (
+            {job.requirements.slice(0, 4).map((skill, index) => (
               <span
                 key={index}
                 className="px-2.5 py-0.5 text-xs font-medium rounded-md"
@@ -120,9 +120,9 @@ const JobCard = ({ job, onToggleSave, isSaved, showSaveButton = true }) => {
                 {skill}
               </span>
             ))}
-            {job.skills.length > 4 && (
+            {job.requirements.length > 4 && (
               <span className="px-2 py-0.5 text-xs text-slate-400">
-                +{job.skills.length - 4}
+                +{job.requirements.length - 4}
               </span>
             )}
           </div>

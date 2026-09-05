@@ -55,7 +55,7 @@ const JobDetailsPage = () => {
     if (job && user?.role === "student" && token) {
       const fetchScore = async () => {
         try {
-          const score = await getMatchScore(token, user.skills || [], job.skills || []);
+          const score = await getMatchScore(token, user.skills || [], job.requirements || []);
           setMatchScore(score);
         } catch (err) {
           console.error("Failed to fetch match score:", err);
@@ -230,11 +230,11 @@ const JobDetailsPage = () => {
           )}
 
           {/* Skills */}
-          {job.skills && job.skills.length > 0 && (
+          {job.requirements && job.requirements.length > 0 && (
             <div className="mb-6">
               <h3 className="text-sm font-semibold text-gray-700 mb-2">Required Skills</h3>
               <div className="flex flex-wrap gap-2">
-                {job.skills.map((skill, index) => (
+                {job.requirements.map((skill, index) => (
                   <span
                     key={index}
                     className="px-3 py-1.5 bg-primary-50 text-primary-700 text-sm font-medium rounded-lg"

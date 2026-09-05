@@ -30,7 +30,7 @@ const PostJobPage = () => {
           setDescription(job.description);
           setType(job.type);
           setLocation(job.location);
-          setSkills(job.skills?.join(", ") || "");
+          setSkills(job.requirements?.join(", ") || "");
         } catch (err) {
           setMessage({ type: "error", text: "Failed to load job details" });
         } finally {

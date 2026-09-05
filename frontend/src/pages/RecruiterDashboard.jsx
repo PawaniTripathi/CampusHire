@@ -182,9 +182,9 @@ const RecruiterDashboard = () => {
                       </div>
 
                       {/* Skills */}
-                      {job.skills && job.skills.length > 0 && (
+                      {job.requirements && job.requirements.length > 0 && (
                         <div className="flex flex-wrap gap-1.5 mt-3">
-                          {job.skills.map((skill, index) => (
+                          {job.requirements.map((skill, index) => (
                             <span
                               key={index}
                               className="px-2.5 py-0.5 text-xs font-medium rounded-md"
