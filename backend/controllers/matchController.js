@@ -59,7 +59,7 @@ const calculateMatchScore = async (req, res) => {
       return res.json(calculateFallback());
     }
 
-    // ── Groq AI match (model: llama-3.3-70b-versatile) ──
+    // ── Groq AI match (model: openai/gpt-oss-20b) ──
     const prompt = `You are a job matching assistant. Compare a student's skills against a job's required skills and return a match percentage.
 
 Student skills: ${JSON.stringify(studentSkills)}
@@ -82,7 +82,7 @@ Return ONLY a raw JSON object (no markdown, no code block):
           Authorization: `Bearer ${apiKey}`,
         },
         body: JSON.stringify({
-          model: "llama-3.3-70b-versatile",
+          model: "openai/gpt-oss-20b",
           messages: [{ role: "user", content: prompt }],
           temperature: 0.1,
         }),
